@@ -1,0 +1,30 @@
+Remove Nth Node From End of List
+
+class Solution(object):
+    def removeNthFromEnd(self, head, n):
+        """
+        :type head: ListNode
+        :type n: int
+        :rtype: ListNode
+        """
+        # Create a dummy node to handle edge cases (like removing the head)
+        dummy = ListNode(0)
+        dummy.next = head
+        
+        # Initialize two pointers
+        first = dummy
+        second = dummy
+        
+        # Move first pointer n+1 steps ahead
+        for i in range(n + 1):
+            first = first.next
+        
+        # Move both pointers until first reaches the end
+        while first is not None:
+            first = first.next
+            second = second.next
+        
+        # Remove the nth node from end
+        second.next = second.next.next
+        
+        return dummy.next
