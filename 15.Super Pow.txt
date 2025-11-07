@@ -1,0 +1,25 @@
+15.Super Pow
+
+class Solution(object):
+    def superPow(self, a, b):
+        MOD = 1337
+        result = 1
+        
+        for digit in b:
+            # result = (result^10 * a^digit) % MOD
+            result = (self.pow_mod(result, 10, MOD) * self.pow_mod(a, digit, MOD)) % MOD
+        
+        return result
+    
+    def pow_mod(self, base, exponent, mod):
+        # Fast modular exponentiation
+        result = 1
+        base %= mod
+        
+        while exponent > 0:
+            if exponent % 2 == 1:
+                result = (result * base) % mod
+            base = (base * base) % mod
+            exponent //= 2
+        
+        return result

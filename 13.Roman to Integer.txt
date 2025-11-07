@@ -1,0 +1,30 @@
+13.Roman to Integer
+
+class Solution(object):
+    def romanToInt(self, s):
+        # Mapping of Roman numerals to integers
+        roman_map = {
+            'I': 1,
+            'V': 5,
+            'X': 10,
+            'L': 50,
+            'C': 100,
+            'D': 500,
+            'M': 1000
+        }
+        
+        total = 0
+        i = 0
+        n = len(s)
+        
+        while i < n:
+            # Check if this is a subtractive pair
+            if i < n - 1 and roman_map[s[i]] < roman_map[s[i + 1]]:
+                total += roman_map[s[i + 1]] - roman_map[s[i]]
+                i += 2  # Skip both characters
+            else:
+                total += roman_map[s[i]]
+                i += 1
+        
+        return total
+
